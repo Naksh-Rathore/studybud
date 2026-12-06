@@ -32,3 +32,26 @@ def create_room(request):
 
     context = { 'form': form }
     return render(request, "base/room_form.html", context)
+
+def update_room(request, pk):
+    room = Room.objects.get(pk=pk)
+    form = RoomForm(instance=room) # Prefilled with the room's value
+
+    if request.method == "POST":
+        form = RoomForm(request.POST, instance=room) # With instance, that makes it update instead of creating a new one
+
+        if form.is_valid():
+            form.save()
+            return redirect("home")
+
+    context = { 'form': form }
+    return render(request, "base/room_form.html", context)
+
+def delete_room(request, pk):
+    room = Room.objects.get(pk=pk)
+
+    if request.method == "POST":
+        room.delete()
+        return redirect("home")
+
+    return render(request, "base/delete.html", { "obj": room.name })
