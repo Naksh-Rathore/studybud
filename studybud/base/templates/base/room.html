@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>Room</h1>
+<h2>Rooms:</h2>
+
+<div>
+    <ul>
+        
+        {% for room in rooms %}
+            <li>{{room.name}} (ID: {{room.id}})</li>
+        {% endfor %}
+            
+    </ul>
+</div>
+{% endblock content %}
