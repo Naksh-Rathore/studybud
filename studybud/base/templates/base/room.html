@@ -2,15 +2,10 @@
 
 {% block content %}
 <h1>Room</h1>
-<h2>Rooms:</h2>
+<h2>You are viewing a room</h2>
 
 <div>
-    <ul>
-        
-        {% for room in rooms %}
-            <li>{{room.name}} (ID: {{room.id}})</li>
-        {% endfor %}
-            
-    </ul>
+    <h3>{{room.name}}</h3>
+    <p>ID: {{room.id}}</p>
 </div>
 {% endblock content %}

@@ -3,4 +3,16 @@
 {% block content %}
 <h1>Home</h1>
 <h2>You are home</h2>
+
+<div>
+    <ul>
+        
+        {% for room in rooms %}
+            <li>
+                <a href="/room/{{room.id}}">{{room.name}} (ID: {{room.id}})</a>
+            </li>
+        {% endfor %}
+            
+    </ul>
+</div>
 {% endblock content %}
