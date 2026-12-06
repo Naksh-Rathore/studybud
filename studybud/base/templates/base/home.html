@@ -9,7 +9,8 @@
         
         {% for room in rooms %}
             <li>
-                <a href="/room/{{room.id}}">{{room.name}} (ID: {{room.id}})</a>
+                {# "url 'room' room.id" uses the internal name of the path to make it more robust #}
+                <a href="{% url 'room' room.id %}">{{room.name}} (ID: {{room.id}})</a>
             </li>
         {% endfor %}
             
