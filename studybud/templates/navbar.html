@@ -1,6 +1,11 @@
-
 <a href="/">
     <h1>LOGO</h1>
 </a>
+
+<form method="GET" action="{% url "home" %}">
+    {# There is no need for anything else for "/?___=___" since for a GET method form, inputs become name-value pairs as a query parameter #}
+    {# For example, if the input value is "Python" and name is "q", the query parameter would be "/?q=Python" #}
+    <input type="text" name="q" placeholder="Search Rooms...">
+</form>
 
 <hr>

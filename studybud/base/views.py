@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.db.models import Q
 
 from .models import Room, Topic
 from .forms import RoomForm
@@ -12,10 +13,14 @@ from .forms import RoomForm
 def home(request):
     # If q is None, then set to "" otherwise set to request.GET.get("q")
     q = request.GET.get("q") if request.GET.get("q") != None else ""
-
     topics = Topic.objects.all()
+
     # Using __icontains as it will show all rooms if q is None as every string has ""
-    rooms = Room.objects.filter(topic__name__icontains=q)
+    rooms = Room.objects.filter(
+        Q(topic__name__icontains=q) |
+        Q(name__icontains=q) |
+        Q(description__icontains=q)
+    )
 
     context = { "rooms": rooms, "topics": topics }
     return render(request, "base/home.html", context)
