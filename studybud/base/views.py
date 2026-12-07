@@ -22,7 +22,10 @@ def home(request):
         Q(description__icontains=q)
     )
 
-    context = { "rooms": rooms, "topics": topics }
+    # We want the rooms you can see, not the ones in total so we are using "rooms" instead of "Room.object"
+    room_count = rooms.count()
+
+    context = { "rooms": rooms, "topics": topics, "room_count": room_count }
     return render(request, "base/home.html", context)
 
 def room(request, pk):
