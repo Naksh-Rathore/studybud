@@ -80,7 +80,9 @@ def home(request):
         Q(description__icontains=q)
     )
 
-    room_messages = Message.objects.all()
+    room_messages = Message.objects.filter(
+        Q(room__topic__name__icontains=q) # Makes the activity feed differ per the topic they are searching for
+    )
 
     # We want the rooms you can see, not the ones in total so we are using "rooms" instead of "Room.object"
     room_count = rooms.count()
