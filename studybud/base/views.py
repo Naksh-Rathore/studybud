@@ -131,7 +131,11 @@ def create_room(request):
         form = RoomForm(request.POST) # Makes the form with the given data from the request
 
         if form.is_valid():
-            form.save()
+            room = form.save(commit=False)
+            room.host = request.user # Makes sure that a user cannot set the host of the room to anyone but themselves
+            room.participants.add(request.user) # Adds the user as the first participant of the room, as they are the host
+
+            room.save()
             return redirect("home")
 
     context = { 'form': form }
