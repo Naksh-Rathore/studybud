@@ -80,18 +80,20 @@ def home(request):
         Q(description__icontains=q)
     )
 
+    room_messages = Message.objects.all()
+
     # We want the rooms you can see, not the ones in total so we are using "rooms" instead of "Room.object"
     room_count = rooms.count()
 
-    context = { "rooms": rooms, "topics": topics, "room_count": room_count }
+    context = { "rooms": rooms, "topics": topics, "room_count": room_count, "room_messages": room_messages }
     return render(request, "base/home.html", context)
 
 def room(request, pk):
     room = Room.objects.get(pk=pk)
     participants = room.participants.all() # Not using set as we specified a related_name
 
-    # Gives the messages related to "room", in reverse order by created date
-    room_messages = room.message_set.all().order_by("-created")
+    # Gives the messages related to "room"
+    room_messages = room.message_set.all()
 
     if request.method == "POST":
         # Using .create instead of a form because there is only one field that the user provides, so it would be overkill to use a form
