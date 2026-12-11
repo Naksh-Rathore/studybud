@@ -5,7 +5,7 @@
     <a href="{% url "delete-room" room.id %}">Delete</a>
     {% endif %}
 
-    <span>@{{room.host.username}}</span>
+    <a href="{% url "user-profile" room.host.id %}">@{{room.host.username}}</a>
 
     <h5>
         {# "url 'room' room.id" uses the internal name of the path to make it more robust #}
