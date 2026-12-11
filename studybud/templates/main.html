@@ -1,9 +1,13 @@
 <!DOCTYPE html>
+
+{% load static %}
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyBud</title>
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+    <title>StudyBud</title> 
 </head>
 <body>
     {% include 'navbar.html' %}
@@ -17,6 +21,8 @@
     </ul>
     
     {% endif %}
+
+    <img src="{% static "images/atm5-bet6.png" %}" alt="">
 
     {% block content %}
 
