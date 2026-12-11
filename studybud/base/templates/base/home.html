@@ -62,6 +62,12 @@
             <small>replied to "{{message.room.name}}"</small>
 
             <p>{{message}}</p>
+
+            {% if request.user == message.user %}
+            <a href="{% url "delete-message" message.id %}">Delete</a>
+            {% endif %}
+            
+            <hr>
         </div>
         {% endfor %}
     </div>
