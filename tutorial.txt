@@ -1,2 +1,2 @@
-3:01:25 -  Chat Room Messages CRUD
-Tutorial: https://www.youtube.com/watch?v=PtQiiknWUcI&list=WL
+4:02:15 - Theme Installation
+utorial: https://www.youtube.com/watch?v=PtQiiknWUcI&list=WL
