@@ -1,0 +1,6 @@
+After Tutorial:
+
+- Implemeting a voting system (like Stack Overflow or Reddit)
+- Add a pinned commments feature (set by the room host, maximum of 3 pinned comments)
+- Implement a reply system, (only 2 nested replies per comment)
+- Implement a notification system with mentions with `@______`
