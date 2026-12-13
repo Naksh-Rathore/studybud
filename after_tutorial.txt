@@ -1,6 +1,11 @@
 After Tutorial:
 
+Option 1: Continue StudyBud
 - Implemeting a voting system (like Stack Overflow or Reddit)
 - Add a pinned commments feature (set by the room host, maximum of 3 pinned comments)
 - Implement a reply system, (only 2 nested replies per comment)
 - Implement a notification system with mentions with `@______`
+
+Option 2: Make a new project
+- Make a revamped review system website with being able to create companies, likes and dislikes, and replies
+- Make a bank account website with user transcations to other users, gambling, and daily rewards
