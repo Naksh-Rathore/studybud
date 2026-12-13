@@ -124,39 +124,47 @@ def user_profile(request, pk):
 @login_required(login_url="login")
 def create_room(request):
     form = RoomForm()
+    topics = Topic.objects.all()
 
     # If it is a POST request then it does the creation logic, otherwise displays an empty form
     # The POST request is called by the form submission on the template side
     if request.method == "POST":
-        form = RoomForm(request.POST) # Makes the form with the given data from the request
+        topic_name = request.POST.get("topic")
+        topic, created = Topic.objects.get_or_create(name=topic_name)
 
-        if form.is_valid():
-            room = form.save(commit=False)
-            room.host = request.user # Makes sure that a user cannot set the host of the room to anyone but themselves
-            room.participants.add(request.user) # Adds the user as the first participant of the room, as they are the host
+        Room.objects.create(
+            host=request.user,
+            topic=topic,
+            name=request.POST.get("name"),
+            description=request.POST.get("description")
+        )
 
-            room.save()
-            return redirect("home")
+        return redirect("home")
 
-    context = { 'form': form }
+    context = { 'form': form, "topics": topics }
     return render(request, "base/room_form.html", context)
 
 @login_required(login_url="login")
 def update_room(request, pk):
     room = Room.objects.get(pk=pk)
     form = RoomForm(instance=room) # Prefilled with the room's value
+    topics = Topic.objects.all()
 
     if request.user != room.host:
         return HttpResponse("You are not allowed here.  ")
 
     if request.method == "POST":
-        form = RoomForm(request.POST, instance=room) # With instance, that makes it update instead of creating a new one
+        topic_name = request.POST.get("topic")
+        topic, created = Topic.objects.get_or_create(name=topic_name)
 
-        if form.is_valid():
-            form.save()
-            return redirect("home")
+        room.name = request.POST.get("name")
+        room.description = request.POST.get("description")
+        room.topic = topic
 
-    context = { 'form': form }
+        room.save()
+        return redirect("home")
+
+    context = { 'form': form, "topics": topics }
     return render(request, "base/room_form.html", context)
 
 def delete_room(request, pk):
