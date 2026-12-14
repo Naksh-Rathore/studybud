@@ -71,18 +71,18 @@ def register_user(request):
 def home(request):
     # If q is None, then set to "" otherwise set to request.GET.get("q")
     q = request.GET.get("q") if request.GET.get("q") != None else ""
-    topics = Topic.objects.all()
+    topics = Topic.objects.all()[0:5]
 
     # Using __icontains as it will show all rooms if q is None as every string has ""
     rooms = Room.objects.filter(
         Q(topic__name__icontains=q) |
         Q(name__icontains=q) |
         Q(description__icontains=q)
-    )
+    )[0:10]
 
     room_messages = Message.objects.filter(
         Q(room__topic__name__icontains=q) # Makes the activity feed differ per the topic they are searching for
-    )
+    )[0:10]
 
     # We want the rooms you can see, not the ones in total so we are using "rooms" instead of "Room.object"
     room_count = rooms.count()
@@ -203,3 +203,16 @@ def update_user(request):
 
     context = { "form": form }
     return render(request, "base/update_user.html", context)
+
+def topics_page(request):
+    q = request.GET.get("q") if request.GET.get("q") != None else ""
+    topics = Topic.objects.filter(name__icontains=q)
+
+    context = { "topics": topics }
+    return render(request, "base/topics.html", context)
+
+def activity_page(request):
+    room_messages = Message.objects.all()[0:5]
+
+    context = { "room_messages": room_messages }
+    return render(request, "base/activity.html", context)
